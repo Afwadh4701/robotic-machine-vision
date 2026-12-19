@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.asv
+*.mat
+*.pth
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+runs/
+outputs/
+data/
+matlab/object_dataset/
+matlab/chessboard_frames/
+matlab/photometric_frames/
+matlab/*.jpeg
+matlab/peppers.png
