@@ -1,5 +1,7 @@
 # Machine vision for robotics
 
+**[Watch the cup and compare the tracks](https://afwadh4701.github.io/#project/machine-vision)**
+
 **Afwadh Vezhapilly Basheer** · Heriot-Watt University Dubai · B31MV
 
 I filmed a red cup moving across a table to test how well a camera could follow it. A crease in the fabric sometimes looked like part of the cup to the colour detector. Tightening the colour range helped reject those reflections. A Kalman filter then smoothed the remaining motion.
@@ -9,6 +11,12 @@ I filmed a red cup moving across a table to test how well a camera could follow 
 ![The cup moves from left to right. In the Python replay the Kalman filter reduces jitter from 0.590 to 0.414 pixels but briefly overshoots the final position.](trajectory.png)
 
 The filtered track briefly overshoots the cup when it stops. A smoother path can still have a larger position error at a turn. This recording has no ground-truth trajectory, so the chart measures smoothness only.
+
+## Check what the filter changes
+
+The [tracker](python/track.py) samples 120 frames. I compare each change in displacement with the previous one, then average the magnitude of those differences. In the Python replay, that value falls from 0.5901 to 0.4141 pixels. Look near the end of the recording to see why smoothing and position accuracy are different questions.
+
+For reconstruction, the [synthetic example](python/make_example.py) provides a geometry check with known depths. The 3,439 measured matches in the coursework result came from a different pair of views. The synthetic example cannot reproduce that score.
 
 ## Run two offline demos
 
@@ -41,5 +49,3 @@ The tracker writes coordinates and a figure under `runs/`. The synthetic stereo 
 - [The tabletop experiment](matlab/README.md) covers camera projection, Harris features, visual words, 3D imaging, CNN classification and tracking. The recording, 14 source photos and 204 crops are included.
 
 The results above come from my coursework. For this portfolio I retained the core algorithms and added a portable tracker, a synthetic stereo example and offline tests. I reran the original stereo data through the Python pipeline. The MATLAB results and full pet training scores are from the original reports. The portfolio revisions have not been rerun in MATLAB or through a full DenseNet training cycle.
-
-[More robotics projects](https://github.com/Afwadh4701)
